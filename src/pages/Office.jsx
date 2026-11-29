@@ -4,8 +4,10 @@ import React, { useEffect, useState } from "react";
 const Office = () => {
   const [offices, setOffices] = useState([]);
   const [selectedOffice, setSelectedOffice] = useState(null);
+  const [loading, setLoading] = useState(true);
   const [officeName, setOfficeName] = useState("");
   const [officeLocation, setOfficeLocation] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
 
   async function fetchUsers() {
     try {
@@ -13,6 +15,8 @@ const Office = () => {
       setOffices(response.data);
     } catch (error) {
       console.error(error);
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -49,9 +53,26 @@ const Office = () => {
       console.error(error);
     }
   }
+  const filteredOffices = searchTerm.trim()
+    ? offices.filter((office) =>
+        searchTerm.startsWith("CL")
+          ? office.officeId.includes(searchTerm)
+          : office.name.toLowerCase().includes(searchTerm.toLowerCase()),
+      )
+    : offices;
   return (
     <div>
       <h1>Offices</h1>
+      <div>
+        <input
+          id="search-box"
+          type="text"
+          placeholder="Search offices....."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
+        {/* <button></button> */}
+      </div>
 
       <table>
         <thead>
@@ -64,12 +85,20 @@ const Office = () => {
         </thead>
 
         <tbody>
-          {offices.length == 0 ? (
+          {loading ? (
             <tr>
-              <td colSpan="3">Loading</td>
+              <td colSpan="4">Loading....</td>
+            </tr>
+          ) : offices.length == 0 ? (
+            <tr>
+              <td colSpan="4">No offices available</td>
+            </tr>
+          ) : filteredOffices.length == 0 ? (
+            <tr>
+              <td colSpan="4">No matching offices found</td>
             </tr>
           ) : (
-            offices.map((office) => (
+            filteredOffices.map((office) => (
               <tr key={office.officeId}>
                 <td>{office.officeId}</td>
                 <td>
@@ -85,6 +114,7 @@ const Office = () => {
                   )}
                 </td>
                 <td>
+                  {" "}
                   {selectedOffice &&
                   selectedOffice.officeId == office.officeId ? (
                     <input

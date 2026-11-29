@@ -192,3 +192,15 @@ td {
   display: flex;
   gap: 10px;
 }
+
+table {
+  width: 80%;
+  margin: 0 auto;
+}
+
+#search-box {
+  margin-bottom: 1rem;
+  font-size: medium;
+  height: 1.5rem;
+  width: 40%;
+}
