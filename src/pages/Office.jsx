@@ -77,7 +77,7 @@ const Office = () => {
       <table>
         <thead>
           <tr>
-            <th>Office Number</th>
+            <th>Office ID</th>
             <th>Office Name</th>
             <th>Office Location</th>
             <th>Action</th>
